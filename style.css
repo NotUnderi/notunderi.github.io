@@ -192,11 +192,10 @@ ul {
   margin-top: 0.5rem;
 }
 
-#contact a {
-  text-decoration: none;
-  color: #007aff;
-  font-weight: bold;
-  transition: color 0.3s;
+#contact a:not(.chip) {
+    text-decoration: none;
+    color: #007aff;
+    font-weight: bold;
 }
 
 a {
@@ -368,7 +367,22 @@ a.chip:hover {
     color: #ffdd57;
 }
 
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
 
+.chip img {
+    width: 18px;
+    height: 18px;
+}
+
+.chip svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
 html {
   scroll-padding-top: 190px; /* Prevents header from covering content when jumping to sections */
   scroll-behavior: smooth;
