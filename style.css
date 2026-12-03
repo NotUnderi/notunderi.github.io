@@ -74,6 +74,9 @@ h2 {
   background: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
+
+  position:relative;
+  cursor: pointer;
 }
 
 .project-card:hover {
@@ -103,16 +106,17 @@ h2 {
 .project-card a:hover {
   color: #ffdd57;
 }
-/*
-.project-card a::before {
+
+.project-card a::after {
   content: "";
   position: absolute;
-  top: 0px;
-  right: 0px;
-  bottom: 0px;
-  left: 0px;
-}*/
+  inset: 0px;
+}
 
+.project-card:focus-within {
+    outline: 2px solid #005fcc;
+    outline-offset: 4px;
+}
 footer {
   text-align: center;
   padding: 1.5rem;
