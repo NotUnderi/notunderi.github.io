@@ -2,36 +2,71 @@
 <html lang="en">
 <head>
 
+
+  <meta charset="UTF-8" />
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.hehexd.fi/js/pa-AoXenGGOWfupoyN0dc9Y9.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
   </script>
-  
-  <meta charset="UTF-8" />
+
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Henrik Heininen — Portfolio</title>
+  <title>Henrik Heininen — Engineering Student Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+
+  <meta name="description"
+    content="Engineering portfolio specializing in
+    embedded systems, electronics, IoT and
+    software development.">
+
+  <meta name="theme-color" content="#007aff">
+
+  <link rel="canonical" href="https://heiniset.fi/">
+
+  <meta property="og:title"
+    content="Henrik Heininen — Engineering Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta property="og:image:alt"
+    content="Henrik Heininen — Engineering Portfolio">
+
+  <meta property="og:description"
+    content="Embedded systems, electronics,
+    software development and personal projects.">
+
+  <meta property="og:image"
+    content="https://heiniset.fi/assets/images/preview.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heiniset.fi/">
+  <meta property="og:site_name" content="heiniset.fi">
+
+
+
 </head>
 <body>
-    
+
   <!-- Header -->
   <header>
     <div style="font-size:12px;">Hello, my name is</div>
     <h1>Henrik Heininen</h1>
-    <nav>
-      <a href="/">Home</a>
+    <p>ICT Engineering Student | Embedded Systems & Software</p>
+  </header>
+  <nav class="navbar">
+      <a href="#">Home</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
-  </header>
+
 
   <!-- About Section -->
   <section id="about">
@@ -54,7 +89,7 @@
     <ul>
       <li>
         <strong>Bachelor of Engineering, Information and Communications Technology</strong><br>
-        Turku University of Applied Sciences, 2021 –
+        Turku University of Applied Sciences, 2021 – present
       </li>
       <li>
         <strong>Vocational Qualification in Information and Communications Technology, Electronics Technician</strong><br>
@@ -65,8 +100,16 @@
     <h3>Work History</h3>
     <ul>
       <li>
-        <strong>Logistics worker</strong><br>
-        Kesko Oyj, 1.6.2022. - 5.1.2026 <br>
+        <strong>Virtual Training Support</strong>
+        Finnish Navy, Coastal Fleet, 5.1.2026 - 16.9.2026 <br><br>
+        During my conscript service I developed virtual reality-based training simulators for the Navy, as well as add-ons for the VBS4 (Virtual Battlespace 4) simulator. In addition I designed, installed, and maintained the servers and services for the Coastal Fleet's Training Division. <br>
+        Development was done using Azure DevOps utilizing Agile Scrum development.<br>
+        <a class="chip" href="https://hehexd.fi/VKY_Todistus_Henrik_Heininen.pdf" target="_blank" rel="noopener noreferrer"> Link to certificate (in Finnish)</a>
+      </li>
+
+      <li>
+        <strong>Logistics worker</strong>
+        Kesko Oyj, 1.6.2022. - 5.1.2026 <br><br>
         Responsibilities consisted of operating a reach truck and handling arriving stock
       </li>
     </ul>
@@ -117,16 +160,32 @@
 
   <!-- Contact Section -->
   <section id="contact">
+
     <h2>Contact</h2>
     <p>If you have any questions or would like to collaborate, feel free to reach out:</p>
-    <p><a href="mailto:henrik@heiniset.fi"><img class="icon" src="assets/images/email.png">henrik@heiniset.fi</a></p>
-    <p><a class="link" href="https://github.com/notunderi" target="_blank" rel="noopener noreferrer"><img class="icon" src="assets/images/github-mark.svg">GitHub</a></p>
-    <p><a class ="link"href="https://linkedin.com/in/heininen" target="_blank" rel="noopener noreferrer"><img class="icon" src="assets/images/InBug-Black.png">LinkedIn</a></p>
-  
+
+    <div class="chip-group">
+
+    <a class="chip" href="mailto:henrik@heiniset.fi">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m2 6 10 7L22 6"/>
+    </svg>
+    henrik@heiniset.fi
+    </a>
+    <a class="chip" href="https://github.com/notunderi" target="_blank" rel="noopener noreferrer"> <img alt="Github" class="icon" src="assets/images/github-mark.svg">GitHub</a>
+    <a class="chip" href="https://linkedin.com/in/heininen" target="_blank" rel="noopener noreferrer"> <img alt="LinkedIn" class="icon" src="assets/images/InBug-White.png">LinkedIn</a>
+
+    </div>
   </section>
 
   <footer>
-    <p>&copy; 2025 Henrik Heininen</p>
+    <p>&copy; 2027 Henrik Heininen</p>
     <p>Work in Progress</p>
     <p id="tos"><a href="tos.html">Terms of Service</a></p>
   </footer>

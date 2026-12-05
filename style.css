@@ -4,43 +4,60 @@ body {
   padding: 0;
   line-height: 1.6;
   background-image: url('assets/images/background.png'); /* Path to your background image */
+  background-color: #252a28;
   background-size: cover; /* Ensures the image covers the entire background */
   background-position: center; /* Centers the image */
   background-repeat: no-repeat; /* Prevents the image from repeating */
 }
 
+header,
+.navbar {
+    background: linear-gradient(90deg, #87bfff, #007aff);
+}
+
 header {
-  background: linear-gradient(135deg, #87bfff, #007aff);
   color: #fff;
   text-align: center;
-  padding: 2rem 1rem;
-  margin-bottom: 50px;
-  position:sticky;
+  padding: 0.8rem 1rem;
+  line-height: 1.3;
+  margin-bottom: 0;
+  position:static;
   top:0;
   z-index: 1000;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
   
 }
 header h1 {
   margin: 0;
-  font-size: 2.5rem;
+  font-size: 2rem;
 }
 
 header p {
-  margin: 0.5rem 0 1rem;
-  font-size: 1.2rem;
+  margin: 0.25rem 0;
+  font-size: 1rem;
 }
 
-header nav a {
-  margin: 0 0.5rem;
-  text-decoration: none;
-  color: #fff;
-  font-weight: bold;
-  transition: color 0.3s;
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    clip-path: inset(0 -20px -30px -20px);
 }
 
-header nav a:hover {
-  color: #ffdd57;
+.navbar a {
+    margin: 0 0.5rem;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+}
+
+html {
+    scroll-padding-top: 65px;
 }
 
 section {
@@ -74,6 +91,9 @@ h2 {
   background: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
+
+  position:relative;
+  cursor: pointer;
 }
 
 .project-card:hover {
@@ -103,16 +123,17 @@ h2 {
 .project-card a:hover {
   color: #ffdd57;
 }
-/*
-.project-card a::before {
+
+.project-card a::after {
   content: "";
   position: absolute;
-  top: 0px;
-  right: 0px;
-  bottom: 0px;
-  left: 0px;
-}*/
+  inset: 0px;
+}
 
+.project-card:focus-within {
+    outline: 2px solid #005fcc;
+    outline-offset: 4px;
+}
 footer {
   text-align: center;
   padding: 1.5rem;
@@ -171,16 +192,20 @@ ul {
   margin-top: 0.5rem;
 }
 
-#contact a {
-  text-decoration: none;
-  color: #007aff;
-  font-weight: bold;
-  transition: color 0.3s;
+#contact a:not(.chip) {
+    text-decoration: none;
+    color: #007aff;
+    font-weight: bold;
 }
 
-#contact a:hover {
-  color: #ffdd57;
+a {
+    transition: color 0.3s;
 }
+
+a:hover {
+  color: #ffdd57 !important;
+}
+
 
 #contact p {
   font-size: 1rem;
@@ -321,6 +346,65 @@ ul {
   color: #ffdd57;
 }
 
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: #005fcc;
+    border: 1px solid #b8d8ff;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+a.chip:hover {
+    background-color: #004a9f;
+    color: #ffdd57;
+}
+
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.chip img {
+    width: 18px;
+    height: 18px;
+}
+
+.chip svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
 html {
   scroll-padding-top: 190px; /* Prevents header from covering content when jumping to sections */
+  scroll-behavior: smooth;
 }
+
+/* mobile */
+@media (max-width: 600px) {
+    header {
+        padding: 1rem 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .navbar a {
+    font-size: 0.85rem;
+    }
+
+    html {
+        scroll-padding-top: 150px;
+    }
+}
+
