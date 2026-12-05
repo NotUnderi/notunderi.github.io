@@ -12,9 +12,8 @@
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Grain Dryer Monitoring System — Henrik Heininen</title>
+  <title>Kuivuri — Henrik Heininen</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="carousel.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +25,8 @@
 
   <!-- Header -->
   <header>
-    <h1>Grain Dryer Monitoring System</h1>
-    <p>Remote monitoring of critical drying properties</p>
+    <h1>Kuivuri</h1>
+    <p>Remote grain dryer monitoring and farm record-keeping</p>
     <nav>
       <a href="/">Home</a>
       <a href="/#about">About</a>
@@ -40,56 +39,41 @@
   <!-- Project Details Section -->
   <section id="details">
     <h2>Project Details</h2>
-    <p>The goal of the project was optimizing efficiency and time-use for farmers and eliminating the need to visit the dryer in the middle of the drying process</p>
     <p>
-      The Grain Dryer Monitoring System is a solution designed to remotely monitor critical drying properties such as temperature and humidity. This project aims to improve efficiency and reliability in grain drying processes by providing real-time data and statistics.
+      I started Kuivuri to make it possible to check dryer exhaust temperature and humidity remotely. It has since grown into a Django dashboard with dryer telemetry, farm records, and inventory.
     </p>
     <p>
-    The backend is built on Django framework that handles saving, receiving and displaying the data.    
+      The dashboard charts temperature, relative humidity, and estimated fuel consumption in litres per hour. In the drying log, operators enter batch times and grain moisture measurements. Kuivuri fills in the outdoor temperature at the start and end of each batch when recent sensor readings are available.
     </p>
     <p>
-        Hardware on the grain dryer side consists of an ESP8266 microcontroller and an I2C temperature and humidity sensor placed in the dryer exhaust.
+      The telemetry hardware uses classic Arduino Nano boards for the sensor nodes and the gateway. The gateway polls the nodes over RS-485 and uses a SIM7600 LTE modem to send signed temperature, humidity, and fuel meter readings to Django over HTTPS.
     </p>
     <p>
-        The microcontroller is connected via a 4G router to the internet and sends the data to the Django server.
+      A read-only demo uses sample data for the dryer charts, drying events, farm records, and inventory. The interface is available in English and Finnish.
     </p>
     <p>
-      Idea is to migrate to an STM32 MCU and an onboard LTE modem for smaller footprint and to learn the STM32 platform.
+      <a href="https://github.com/notunderi/kuivuri/tree/farm_log" target="_blank" rel="noopener noreferrer">Kuivuri source code</a> ·
+      <a href="https://github.com/notunderi/kuivuri/blob/farm_log/DEMO.md" target="_blank" rel="noopener noreferrer">Run the demo locally</a>
     </p>
-    <p> The code is open-source and can be found <a href="https://github.com/notunderi/kuivuri" target="_blank">here</a></p>
-  </section>
-
-  <!-- Gallery Section -->
-  <section id="carousel">
-    <h2>Gallery</h2>
-    <div class="carousel">
-      <div class="carousel-images">
-        <img src="assets/images/kuivuri1.png" alt="System architecture diagram" />
-        <img src="assets/images/kuivuri2.jpg" alt="Web view" />
-      </div>
-      <button class="carousel-btn prev">❮</button>
-      <button class="carousel-btn next">❯</button>
-    </div>
   </section>
 
   <!-- Features Section -->
   <section id="features">
     <h2>Key Features</h2>
     <ul>
-      <li>Real-time monitoring of temperature and humidity levels</li>
-      <li>Data logging for historical analysis</li>
-      <li>Easy integration with existing grain dryers</li>
+      <li>Recent readings and historical charts for temperature, humidity, and estimated fuel consumption</li>
+      <li>Drying batch records with elapsed time, grain moisture, and outdoor temperatures</li>
+      <li>Farm records for fields, machinery, fuel, fieldwork, inputs, and harvests</li>
+      <li>Stock balances and a ledger for receipts, withdrawals, and transfers</li>
     </ul>
   </section>
 
   <section id="stack">
-    <h2>Software stack</h2>
+    <h2>Technology</h2>
     <ul>
-        <li>Python</li>
-        <li>Django framework</li>
-        <li>Javascript</li>
-        <li>Chart.js</li>
-        <li>C</li>
+      <li>Python and Django</li>
+      <li>JavaScript and Chart.js</li>
+      <li>C++ firmware for Arduino Nano</li>
     </ul>
   </section>
 
@@ -104,12 +88,6 @@
   </section>
 
 
-  <!-- Modal for Enlarged Image -->
-  <div id="image-modal" class="modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modal-image" />
-  </div>
-  
   <footer>
     <p>&copy; 2025 Henrik Heininen</p>
     <p>Work in Progress</p>
